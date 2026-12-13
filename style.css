@@ -1,0 +1,139 @@
+/* KFF Media Hub - white + burgundy app style (matches the defense deck) */
+:root {
+  color-scheme: light;
+  --sky: #7A1428;          /* main accent: burgundy */
+  --sky-deep: #7A1428;
+  --gold: #D98C9A;         /* second accent: rose */
+  --bg: #FFFFFF;
+  --app: #F7F4F5;
+  --panel: #FFFFFF;
+  --tint: #F7EFF1;
+  --line: #EBE1E3;
+  --ink: #1E1416;
+  --muted: #7A6B6E;
+  --good: #1F7A4D;
+  --bad: #B3261E;
+}
+* { box-sizing: border-box; min-width: 0 }
+body { margin: 0; background: var(--app); color: var(--ink); font: 15px/1.5 "Inter", system-ui, sans-serif; overflow-x: clip }
+h1, h2, h3 { font-family: "Manrope", "Inter", sans-serif; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; margin: 0 }
+h1 { font-size: 26px }
+h3 { font-size: 16px; font-weight: 600; margin-bottom: 12px }
+small, .muted { color: var(--muted); font-size: 13px }
+.scroll { overflow-x: auto }
+
+/* app shell */
+.shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh }
+.side { position: sticky; top: 0; height: 100vh; background: var(--bg); border-right: 1px solid var(--line); padding: 24px 16px; display: flex; flex-direction: column; gap: 28px }
+.brand { display: flex; align-items: center; gap: 12px; padding: 0 8px }
+.brand img { width: 40px; height: 40px; object-fit: contain }
+.brand b { display: block; font: 700 16px "Manrope", sans-serif }
+.brand span { font-size: 12px; color: var(--muted) }
+nav { display: flex; flex-direction: column; gap: 4px }
+nav button { display: flex; align-items: center; gap: 12px; border: 0; background: transparent; color: var(--muted); font: 500 15px "Inter", sans-serif; padding: 10px 12px; min-height: 44px; border-radius: 10px; cursor: pointer; text-align: left }
+nav button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round }
+nav button:hover { background: var(--tint); color: var(--ink) }
+nav button[aria-selected=true] { background: var(--sky); color: #fff }
+.ver { margin-top: auto; padding: 0 8px; font-size: 12px; color: var(--muted) }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
+
+main { padding: 32px 40px 56px; max-width: 1240px; width: 100% }
+main section { display: none }
+main section.on { display: block }
+.page { margin-bottom: 24px }
+.page p { margin: 4px 0 0; color: var(--muted) }
+
+/* layout */
+.grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 20px; align-items: start }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px }
+
+/* forms */
+form { display: grid; gap: 12px }
+label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--muted) }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px }
+input, select { font: 15px "Inter", sans-serif; padding: 10px 12px; min-height: 44px; width: 100%; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink) }
+input:focus, select:focus { border-color: var(--sky) }
+button.main, button.ghost { font: 600 15px "Inter", sans-serif; min-height: 44px; padding: 10px 18px; border-radius: 10px; cursor: pointer; border: 0 }
+button.main { background: var(--sky); color: #fff }
+button.main:hover { background: #5C0E1E }
+button.ghost { background: var(--bg); color: var(--ink); border: 1px solid var(--line) }
+button.ghost:hover { border-color: var(--sky) }
+.btns { display: flex; flex-wrap: wrap; gap: 8px }
+
+/* match day result */
+.score { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--line) }
+.dial { width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--sky) calc(var(--p) * 1%), var(--tint) 0) }
+.dial b { width: 88px; height: 88px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; font: 700 34px "Manrope", sans-serif }
+.level { font: 700 22px "Manrope", sans-serif }
+.level.high { color: var(--sky) }
+.reasons { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px }
+.plan { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px }
+.plan li { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 14px; align-items: center; background: var(--tint); border-radius: 12px; padding: 12px 14px }
+.plan time { font: 700 18px "Manrope", sans-serif; color: var(--sky) }
+.plan b { font-weight: 600 }
+.plan .left { font-size: 13px; font-weight: 600; color: var(--sky); text-align: right }
+.plan .left.late { color: var(--bad) }
+.check { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px }
+.check label { display: flex; gap: 10px; align-items: center; font-size: 14px; color: var(--ink) }
+.check input { width: 20px; min-height: 20px; height: 20px; accent-color: var(--sky) }
+
+/* key figures */
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px }
+.fig { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px }
+.card .fig { background: var(--tint); border: 0 }
+.fig b { display: block; font: 700 28px/1.1 "Manrope", sans-serif }
+.fig span { font-size: 13px; color: var(--muted) }
+.fig.gold b { color: var(--sky) }
+
+/* bars */
+.bars { display: grid; gap: 10px }
+.bar { display: grid; grid-template-columns: 110px minmax(0, 1fr) 64px; gap: 10px; align-items: center; font-size: 13px }
+.bar i { display: block; height: 10px; border-radius: 99px; background: var(--sky) }
+.bar i.old { background: var(--gold) }
+.bar i.gold { background: var(--gold) }
+.bar b { text-align: right; font-weight: 600 }
+.legend { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; font-size: 13px; color: var(--muted) }
+.legend i { width: 14px; height: 8px; border-radius: 99px; background: var(--sky); display: inline-block; margin-left: 8px }
+.legend i.old { background: var(--gold); margin-left: 0 }
+
+/* table */
+table { width: 100%; border-collapse: collapse; font-size: 14px }
+th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--line) }
+th { font-size: 12px; font-weight: 500; color: var(--muted) }
+td.num { text-align: right; font-variant-numeric: tabular-nums }
+.ok { color: var(--good); font-weight: 600 }
+.late { color: var(--bad); font-weight: 600 }
+.del { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 16px; min-height: 36px; min-width: 36px }
+.note { background: var(--tint); color: var(--sky); padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 500; margin: 0 0 16px }
+.tag { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: var(--line); color: var(--muted) }
+.tag.ok { background: #E3F2EA; color: var(--good) }
+.tag.sig { background: var(--tint); color: var(--sky) }
+#playbook { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14px }
+#log .scroll { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 4px 10px; margin-top: 4px }
+#log h3[style] { margin-top: 20px !important }
+
+/* histogram */
+svg { width: 100%; display: block }
+svg text { fill: var(--muted); font: 12px "Inter", sans-serif }
+
+@media (max-width: 860px) {
+  .shell { grid-template-columns: minmax(0, 1fr) }
+  .side { position: sticky; z-index: 2; height: auto; flex-direction: row; align-items: center; padding: 10px 14px; gap: 12px; border-right: 0; border-bottom: 1px solid var(--line) }
+  .brand div, .ver { display: none }
+  nav { flex-direction: row; overflow-x: auto }
+  nav button { padding: 8px 12px; white-space: nowrap }
+  main { padding: 20px 16px 48px }
+  .grid { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 600px) {
+  .stack thead { display: none }
+  .stack tr { display: grid; padding-block: 10px }
+  .stack td { display: flow-root; border: 0; padding: 3px 0; padding-inline-start: 8em; text-align: start }
+  .stack td::before { content: attr(data-l); float: inline-start; width: 7.5em; margin-inline-start: -8em; color: var(--muted) }
+  .stack td:empty { display: none }
+  .plan li { grid-template-columns: 60px minmax(0, 1fr) }
+  .plan .left { grid-column: 2; text-align: left }
+  nav button svg { display: none }
+}
+@media (prefers-reduced-motion: no-preference) { .bar i { transition: width .4s } }

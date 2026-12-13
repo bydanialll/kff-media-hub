@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KFF Media Hub</title>
+<meta name="claude:search" content="A beta web tool for a football league media team. Match day tab scores a match by expected reach and builds a timed posting plan with a shooting checklist; post log tab records each post and calculates engagement rate; insights tab shows real TikTok and Instagram statistics as bar charts. White and burgundy app layout with a side menu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+  <div class="brand"><img src="kff_logo.png" alt="KFF logo" width="40" height="40"><div><b>Media Hub</b><span>KFF League</span></div></div>
+  <nav role="tablist" aria-orientation="vertical">
+    <button role="tab" id="tab-match" data-tab="match" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Match day</button>
+    <button role="tab" id="tab-log" data-tab="log" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Post log</button>
+    <button role="tab" id="tab-insights" data-tab="insights" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V11M12 19V5M19 19v-6"/></svg>Insights</button>
+  </nav>
+  <span class="ver">Beta 0.1</span>
+</aside>
+
+<main>
+
+  <!-- ============ 1. MATCH DAY ============ -->
+  <section id="match" class="on">
+    <div class="page"><h1>Match day</h1><p>Score the match and get a posting plan.</p></div>
+    <div class="grid">
+      <div class="card">
+        <h3>Match details</h3>
+        <form id="matchForm">
+          <div class="row">
+            <label>Home<input id="home" list="clubs" required value="Kairat"></label>
+            <label>Away<input id="away" list="clubs" required value="Tobol"></label>
+          </div>
+          <div class="row">
+            <label>Home goals<input id="hg" type="number" min="0" value="3"></label>
+            <label>Away goals<input id="ag" type="number" min="0" value="2"></label>
+          </div>
+          <div class="row">
+            <label>Last goal minute<input id="lastGoal" type="number" min="1" max="130" value="89"></label>
+            <label>Round<input id="round" type="number" min="1" value="25"></label>
+          </div>
+          <label>Star player (optional)<input id="star" placeholder="e.g. team captain"></label>
+          <label>Final whistle<input id="whistle" type="datetime-local" required></label>
+          <div class="btns">
+            <button class="main" type="submit">Save match</button>
+            <button class="ghost" type="button" id="nowBtn">Now</button>
+          </div>
+          <small id="matchMsg"></small>
+        </form>
+        <datalist id="clubs"></datalist>
+      </div>
+
+      <div class="card">
+        <div class="score">
+          <div class="dial" id="dial" style="--p:0"><b id="scoreNum">0</b></div>
+          <div>
+            <div class="level" id="level">-</div>
+            <small>Content priority</small>
+            <ul class="reasons" id="reasons"></ul>
+          </div>
+        </div>
+        <h3>Posting plan</h3>
+        <ul class="plan" id="plan"></ul>
+        <h3 style="margin-top:24px">Shooting checklist</h3>
+        <ul class="check" id="checklist"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. POST LOG ============ -->
+  <section id="log">
+    <div class="page"><h1>Post log</h1><p>Log each post. Engagement rate is counted for you.</p></div>
+    <div class="grid">
+      <div class="card">
+        <h3>Add a post</h3>
+        <form id="postForm">
+          <label>Match<select id="pMatch"></select></label>
+          <div class="row">
+            <label>Platform<select id="pPlatform"><option>TikTok</option><option>Instagram</option></select></label>
+            <label>Format<select id="pFormat"><option>Key-moment short</option><option>Highlights</option><option>Interview</option><option>Other</option></select></label>
+          </div>
+          <label>Published at<input id="pTime" type="datetime-local" required></label>
+          <div class="row">
+            <label>Views<input id="pViews" type="number" min="1" required></label>
+            <label>Likes<input id="pLikes" type="number" min="0" value="0"></label>
+          </div>
+          <div class="row">
+            <label>Comments<input id="pComments" type="number" min="0" value="0"></label>
+            <label>Shares<input id="pShares" type="number" min="0" value="0"></label>
+          </div>
+          <label>Saves<input id="pSaves" type="number" min="0" value="0"></label>
+          <button class="main" type="submit">Add post</button>
+        </form>
+      </div>
+
+      <div>
+        <p class="note" id="sampleNote">Sample data. Press Clear to start.</p>
+        <div class="figs" id="logFigs"></div>
+        <div class="cols">
+          <div class="card"><h3>Median views by format</h3><div class="bars" id="byFormat"></div></div>
+          <div class="card"><h3>Engagement rate by format</h3><div class="bars" id="erFormat"></div></div>
+        </div>
+        <h3 style="margin-top:24px">Posts</h3>
+        <div class="scroll">
+          <table class="stack">
+            <thead><tr><th>Match</th><th>Platform</th><th>Format</th><th>Hours after</th><th>Views</th><th>ER</th><th></th></tr></thead>
+            <tbody id="postRows"></tbody>
+          </table>
+        </div>
+        <div class="btns" style="margin-top:14px">
+          <button class="ghost" id="copyCsv">Export posts</button>
+          <button class="ghost" id="copyMatches">Export matches</button>
+          <button class="ghost" id="clearAll">Clear</button>
+        </div>
+        <small id="copyMsg"></small>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. INSIGHTS (real data) ============ -->
+  <section id="insights">
+    <div class="page"><h1>Insights</h1><p>Real TikTok and Instagram data, last 60 days vs the 60 before.</p></div>
+    <div class="figs" id="ttFigs"></div>
+    <div class="cols">
+      <div class="card">
+        <h3>TikTok, before vs after</h3>
+        <div class="bars" id="ttBars"></div>
+        <p class="legend"><i class="old"></i>Before <i></i>After</p>
+      </div>
+      <div class="card">
+        <h3>Where views come from</h3>
+        <div class="bars" id="traffic"></div>
+        <small>Only 0.2% from followers.</small>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+    <h3>Instagram Reels</h3>
+    <div class="figs" id="igFigs"></div>
+    <svg id="hist" height="230" role="img" aria-label="Histogram of views for 99 Instagram Reels"></svg>
+    <small>Views in thousands. A few viral reels pull the mean up.</small>
+    </div>
+
+    <div class="cols" style="margin-top:20px">
+      <div class="card">
+        <h3>Hypotheses</h3>
+        <table class="hyp"><thead><tr><th>More views when...</th><th>Status</th></tr></thead><tbody id="hyps"></tbody></table>
+      </div>
+      <div class="card">
+        <h3>Playbook</h3>
+        <ol id="playbook"></ol>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
